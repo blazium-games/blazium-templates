@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   release:
+    # Publishing to the CDN only ever happens from the default branch, never from a PR or feature branch.
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, os, subprocess, zipfile
+          import hashlib, json, os, shutil, subprocess, zipfile
           from pathlib import Path
 
           lock = json.loads(Path("catalog/starters.lock.json").read_text(encoding="utf-8"))
@@ -122,6 +124,10 @@ jobs:
           dist = Path("dist")
           dist.mkdir()
           skip_dirs = {".git", ".godot", ".import"}
+          # Preview media lives in each repo at docs/media. It is published next to the
+          # zip on the CDN and kept out of the zip so the starter download stays small.
+          media_dir = "docs/media"
+          media_files = {"screenshot": "screenshot.png", "video": "preview.mp4", "header": "header.png"}
           out = []
           for entry in starters:
               name = entry["name"]
@@ -147,8 +153,18 @@ jobs:
                           rel = full.relative_to(dest).as_posix()
                           if rel == ".git" or rel.startswith(".git/") or "/.git/" in rel:
                               continue
+                          if rel.startswith(media_dir + "/"):
+                              continue
                           zf.write(full, rel)
               data = zip_path.read_bytes()
+              media = {}
+              for field, filename in media_files.items():
+                  src = dest / media_dir / filename
+                  if src.is_file():
+                      target = dist / name / filename
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(src, target)
+                      media[field] = f"https://cdn.blazium.app/starters/{version}/{name}/{filename}"
               out.append({
                   "name": name,
                   "description": entry["description"],
@@ -159,7 +175,9 @@ jobs:
                   "commit": sha,
                   "github": f"https://github.com/{repo}",
                   "git": f"https://github.com/{repo}.git",
+                  **media,
               })
+              print(f"{name}: media {sorted(media) or 'none'}")
           catalog = {"latest": version, "starters": out}
           text = json.dumps(catalog, indent=2) + "\n"
           Path("starters.json").write_text(text, encoding="utf-8")
@@ -167,23 +185,70 @@ jobs:
           print(f"packed {len(out)} starters as {version}")
           PY
 
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY }}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: dist
-          out_dir: starters/${{ steps.finalize.outputs.simple_version }}
+      # The AWS CLI (preinstalled on ubuntu-latest) uploads dist recursively and fails the job
+      # on any error. BetaHuhn/do-spaces-action@v2 does not await its subfolder uploads, so a
+      # failed media upload under dist/<name>/ would pass silently.
+      - name: Upload zips, media and versioned catalog
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DO_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DO_SECRET_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          SPACE: ${{ secrets.DO_SPACE_NAME }}
+          REGION: ${{ secrets.DO_SPACE_REGION }}
+          VERSION: ${{ steps.finalize.outputs.simple_version }}
+        run: |
+          set -euo pipefail
+          aws s3 cp dist "s3://${SPACE}/starters/${VERSION}/" --recursive --acl public-read \
+            --endpoint-url "https://${REGION}.digitaloceanspaces.com" --only-show-errors
 
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY }}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: starters.json
-          out_dir: starters
+      # Check every file the catalog points at on the Space origin (not the Cloudflare CDN, so a
+      # miss is never cached) before the latest pointer is replaced.
+      - name: Verify uploads before publishing the latest catalog
+        env:
+          SPACE: ${{ secrets.DO_SPACE_NAME }}
+          REGION: ${{ secrets.DO_SPACE_REGION }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          origin = f"https://{os.environ['SPACE']}.{os.environ['REGION']}.digitaloceanspaces.com"
+          expected = {".zip": "application/zip", ".png": "image/png", ".mp4": "video/mp4"}
+          catalog = json.load(open("starters.json", encoding="utf-8"))
+          bad = []
+          for s in catalog["starters"]:
+              for field in ("file", "header", "screenshot", "video"):
+                  url = s.get(field)
+                  if not url:
+                      continue
+                  path = url.split("https://cdn.blazium.app", 1)[1]
+                  ext = os.path.splitext(path)[1]
+                  for attempt in range(5):
+                      try:
+                          req = urllib.request.Request(origin + path, method="HEAD")
+                          with urllib.request.urlopen(req, timeout=30) as r:
+                              ctype = r.headers.get("Content-Type", "")
+                          break
+                      except Exception as e:
+                          ctype = f"error {e}"
+                          time.sleep(3)
+                  if not ctype.startswith(expected[ext]):
+                      bad.append(f"{s['name']} {field}: {ctype}")
+          if bad:
+              raise SystemExit("missing or wrong uploads:\n" + "\n".join(bad))
+          print("all catalog files are on the Space with the right content types")
+          PY
+
+      - name: Publish the latest catalog
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DO_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DO_SECRET_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          SPACE: ${{ secrets.DO_SPACE_NAME }}
+          REGION: ${{ secrets.DO_SPACE_REGION }}
+        run: |
+          set -euo pipefail
+          aws s3 cp starters.json "s3://${SPACE}/starters/starters.json" --acl public-read \
+            --content-type application/json --endpoint-url "https://${REGION}.digitaloceanspaces.com" --only-show-errors
 
       - name: Register with Cerebro
         env:
