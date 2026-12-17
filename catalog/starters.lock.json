@@ -51,7 +51,7 @@
     {
       "name": "template_3d_city",
       "repo": "blazium-games/template_3d_city",
-      "sha": "571c78e0d1e3cbe89a5179e268aa5f2a02d2ca03",
+      "sha": "6bec44c21cf24b6c9b6d0daaa8351e55c25376b4",
       "description": "A short block street and a walker. Block widths come from a seed. Next: `scenes/cross.tscn`."
     },
     {
