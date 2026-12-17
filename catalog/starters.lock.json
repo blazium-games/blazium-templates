@@ -93,7 +93,7 @@
     {
       "name": "template_3d_fps_combat",
       "repo": "blazium-games/template_3d_fps_combat",
-      "sha": "7d6ba783fa24ef4fd0b1b2efc1b2a794e282b904",
+      "sha": "88f20e10a931031361977aa3f2940ffe1291cd72",
       "description": "Look and shoot one target. Primary fires. Leap reloads only at zero rounds. Next: `scenes/second_mark.tscn`."
     },
     {
