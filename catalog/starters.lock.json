@@ -75,7 +75,7 @@
     {
       "name": "template_2d_dungeon",
       "repo": "blazium-games/template_2d_dungeon",
-      "sha": "4a7d03c2016a46539fe77fe2efff9be0cefbc628",
+      "sha": "901797e631272789dd7450a7b9030b8d79e72531",
       "description": "Sixteen seeded carvers, from rooms and caves through Prim's and the other mazes. The exit also needs a token. Next: `scenes/inner.tscn`."
     },
     {
