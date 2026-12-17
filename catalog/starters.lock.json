@@ -81,7 +81,7 @@
     {
       "name": "template_3d_dungeon",
       "repo": "blazium-games/template_3d_dungeon",
-      "sha": "a31c38bdab8758993bd88bb7c30b9ec084c4fdc1",
+      "sha": "d84c9450ca75209ca4ceffe34cb308bb21e22be6",
       "description": "The same sixteen carvers drawn as boxes. The exit also needs a token. Next: `scenes/deeper.tscn`."
     },
     {
