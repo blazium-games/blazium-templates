@@ -165,7 +165,7 @@
     {
       "name": "template_3d_menus",
       "repo": "blazium-games/template_3d_menus",
-      "sha": "772d059742864065996455baddba4f27f399eb83",
+      "sha": "912735e0a8508b0043cdb7ee0b865b37b32d6dc3",
       "description": "The same menus as lit 3D panels with a current camera. Copy one board scene and its script. Slots and prefs match the 2D starter. Next: `scenes/play_yard.tscn`."
     }
   ]
