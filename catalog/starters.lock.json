@@ -153,7 +153,7 @@
     {
       "name": "template_3d_coop",
       "repo": "blazium-games/template_3d_coop",
-      "sha": "9044aeb8c996aef8d0de5f3ee51348f3795cf217",
+      "sha": "cf06b8959c2b5ecfea40cd5595592f02f0506924",
       "description": "Two local bodies with different health pools. Primary applies a host hit. Leap tries a client hit and is rejected. Next: `scenes/roster.tscn`."
     },
     {
