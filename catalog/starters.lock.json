@@ -117,7 +117,7 @@
     {
       "name": "template_3d_vehicle",
       "repo": "blazium-games/template_3d_vehicle",
-      "sha": "aef6f0bb1673ba809c7f7c4c552bff5738fe3d2d",
+      "sha": "1de75dea369b78ecc8ec7d5531ae1f76928c056e",
       "description": "Walk a short seeded road and enter one car. A second enter while seated is rejected. Next: `scenes/stretch.tscn`."
     },
     {
