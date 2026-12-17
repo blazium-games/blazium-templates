@@ -57,7 +57,7 @@
     {
       "name": "template_3d_controller",
       "repo": "blazium-games/template_3d_controller",
-      "sha": "18ee891eed7d8e567f48faa91739a2bb412caafd",
+      "sha": "5b9301e78d78b901f6648675fe4884c26083ef3a",
       "description": "Orbit a walker and take one shot at a crate. A second shot before the yard refill is rejected. Next: `scenes/yard.tscn`."
     },
     {
