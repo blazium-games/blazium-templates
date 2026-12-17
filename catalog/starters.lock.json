@@ -99,7 +99,7 @@
     {
       "name": "template_3d_lan",
       "repo": "blazium-games/template_3d_lan",
-      "sha": "58fd498b58d7ae89be89903eb80997752d90cd40",
+      "sha": "fa99e61b3e4100a9569e3a236d45921cd3d89582",
       "description": "Local ENet host and join, one spawn marker, and one hit. A port outside 1 to 65535 is rejected. Next: `scenes/pit.tscn`."
     },
     {
