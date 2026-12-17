@@ -33,7 +33,7 @@
     {
       "name": "template_platform_menu",
       "repo": "blazium-games/template_platform_menu",
-      "sha": "4bba2aa0f515b50fe6ceef5648c2c3194291f152",
+      "sha": "70fed7c85ddbce24d785db9c5f42675208ae8e61",
       "description": "One sheet that runs the Android, iOS, and Web rules. An unknown example is rejected. Next: `scenes/board.tscn`."
     },
     {
