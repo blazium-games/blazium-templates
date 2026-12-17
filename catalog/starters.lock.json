@@ -15,7 +15,7 @@
     {
       "name": "template_android",
       "repo": "blazium-games/template_android",
-      "sha": "c2e1c79c8a0c100888619e8a1db5d93b44ddb2ae",
+      "sha": "eec65f6922cc7a090ae23aa7e8bd5ad891be86b6",
       "description": "A blank phone root. A panel under the status bar is rejected. Next: `scenes/panel.tscn`."
     },
     {
