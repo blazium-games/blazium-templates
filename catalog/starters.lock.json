@@ -159,7 +159,7 @@
     {
       "name": "template_2d_menus",
       "repo": "blazium-games/template_2d_menus",
-      "sha": "415716819f3484a0eb25c29278b41d8ccbc9aa50",
+      "sha": "ec1988398edb9593a253074e4b2854462e485d56",
       "description": "Main, pause, settings, credits, save, and load as separate Control scenes you can copy. Three slots reject a bad index, a bad version, and an overwrite without confirm. Next: `scenes/play_stage.tscn`."
     },
     {
