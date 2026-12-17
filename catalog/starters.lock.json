@@ -141,7 +141,7 @@
     {
       "name": "template_3d_racing",
       "repo": "blazium-games/template_3d_racing",
-      "sha": "b5cfa0e51e6b97eda406a06de365fea185ce41f7",
+      "sha": "0c00d6b859529f19e2616c1c25ffe0c82fb44465",
       "description": "Drive one oval. Hold stride north. A lap counts only after the mid stripe, then the start stripe. Next: `scenes/finish.tscn`."
     },
     {
