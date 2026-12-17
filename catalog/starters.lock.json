@@ -9,7 +9,7 @@
     {
       "name": "template_2d_empty",
       "repo": "blazium-games/template_2d_empty",
-      "sha": "9501a04f468b6f1dc13b7c16b7d55a5f806aa50f",
+      "sha": "8d08f05b227bdcca68ccc106ef0166965e6db4cd",
       "description": "A blank 2D root. Add a camera and make it current before you build on this. Next: `scenes/sheet.tscn`."
     },
     {
