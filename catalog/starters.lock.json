@@ -39,7 +39,7 @@
     {
       "name": "template_3d_basic",
       "repo": "blazium-games/template_3d_basic",
-      "sha": "4e9b8754afde37c75f45fa2558ac6fd7df431b23",
+      "sha": "c6debb3dc790805b0f31246827e21d781fd09295",
       "description": "One camera, one light, and one floor. Next: `scenes/annex.tscn`."
     },
     {
