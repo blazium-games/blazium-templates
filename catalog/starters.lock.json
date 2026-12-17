@@ -123,7 +123,7 @@
     {
       "name": "template_2d_metroidvania",
       "repo": "blazium-games/template_2d_metroidvania",
-      "sha": "5ef471ce61d5bc423fae883fe1b24362c02fccaa",
+      "sha": "cbfa5032767e57fb9ef55c77b96db13883588a4d",
       "description": "Two rooms and a gate. Primary takes the dash. Leap crosses only after the dash is owned. Next: `scenes/room_b.tscn`."
     },
     {
