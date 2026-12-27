@@ -87,7 +87,7 @@
     {
       "name": "template_2d_push_puzzle",
       "repo": "blazium-games/template_2d_push_puzzle",
-      "sha": "1dc220d65a626961c6e0091f6f4c0b9812019f4e",
+      "sha": "ba77d3e8651afd8bd3c44b6a1f5709f447c853a6",
       "description": "Slide one crate onto one plate. A push into a wall or a blocker is rejected. Next: `scenes/board_two.tscn`."
     },
     {
