@@ -63,7 +63,7 @@
     {
       "name": "template_2d_platformer",
       "repo": "blazium-games/template_2d_platformer",
-      "sha": "99ca0aedb2fe4272d0b1279b87440b890e50ee56",
+      "sha": "9f548aed5c94e6282655f7cd608926e8f8a6fd6b",
       "description": "Run and jump one level. The goal does not count while the runner still overlaps the hazard. Next: `scenes/span.tscn`."
     },
     {
