@@ -21,7 +21,7 @@
     {
       "name": "template_ios",
       "repo": "blazium-games/template_ios",
-      "sha": "041f76b0f90ef43e028cfe817e4599bf06645109",
+      "sha": "6c28a16e45744aec33b915bfbc1bc9e477e76443",
       "description": "A blank phone root. A panel under the notch is rejected. Next: `scenes/panel.tscn`."
     },
     {
