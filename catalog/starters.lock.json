@@ -105,7 +105,7 @@
     {
       "name": "template_2d_tower_defense",
       "repo": "blazium-games/template_2d_tower_defense",
-      "sha": "2c340c2be1a374361b43ef08634228e1381f5151",
+      "sha": "60f62b8bf299104e5995fbb1af7fbe98e60d80ba",
       "description": "One lane, one defender, one spend. Primary places. Leap marches. A place you cannot afford is rejected. Next: `scenes/bend.tscn`."
     },
     {
