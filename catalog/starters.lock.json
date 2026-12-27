@@ -69,7 +69,7 @@
     {
       "name": "template_3d_platformer",
       "repo": "blazium-games/template_3d_platformer",
-      "sha": "c564e906c4a299d2b0187673a370387378222393",
+      "sha": "fe5923324d93824c410ca323aca6cada304645d2",
       "description": "Jump onto one platform and reach the goal. A second jump in the air is rejected. Next: `scenes/rise.tscn`."
     },
     {
