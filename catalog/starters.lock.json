@@ -147,7 +147,7 @@
     {
       "name": "template_2d_turn_battle",
       "repo": "blazium-games/template_2d_turn_battle",
-      "sha": "0173798dc328dbfcd8e5de338c206699e441a142",
+      "sha": "b8d934f457bd7366157bd11934ffa9ca0d319d4a",
       "description": "Three steps north enter a fight. Primary strikes. Leap guards. An action on the other side is skipped. Next: `scenes/fight.tscn`."
     },
     {
