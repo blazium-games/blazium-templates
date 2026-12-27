@@ -45,7 +45,7 @@
     {
       "name": "template_3d_fps_movement",
       "repo": "blazium-games/template_3d_fps_movement",
-      "sha": "fe41579a4e4a25a3f6c6c608c0b95dbccf96522b",
+      "sha": "9c48fe822796c828ce72459593cc61a6a6a38a98",
       "description": "First-person walk, mouse look, and jump inside a box arena. Shift sprints. Next: `scenes/ramp.tscn`."
     },
     {
