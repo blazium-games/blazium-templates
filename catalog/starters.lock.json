@@ -27,7 +27,7 @@
     {
       "name": "template_web",
       "repo": "blazium-games/template_web",
-      "sha": "30db7f343fb5cee16163f863489aa4f4fea85056",
+      "sha": "3e6ea18cacdbd2db32b59f426005df8667982089",
       "description": "A blank page root. Input before the page has focus is rejected. Next: `scenes/page.tscn`."
     },
     {
