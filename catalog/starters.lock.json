@@ -135,7 +135,7 @@
     {
       "name": "template_3d_card_battle",
       "repo": "blazium-games/template_3d_card_battle",
-      "sha": "aa94133057b4a8f7b8f6d3663ba2accbf85a5359",
+      "sha": "81c94270c30eb03be6aaa6f22e8639b21365e032",
       "description": "Elixir regenerates. Primary deploys on your half and strikes the tower. Leap plays the costly card. Next: `scenes/result.tscn`."
     },
     {
