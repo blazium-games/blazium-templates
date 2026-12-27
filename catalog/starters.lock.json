@@ -129,7 +129,7 @@
     {
       "name": "template_3d_exploration",
       "repo": "blazium-games/template_3d_exploration",
-      "sha": "17d72506514c289d74b02a4374879ec798ed0b49",
+      "sha": "4f2292d75c6b72eff5c8d5819b8d80c918086e1d",
       "description": "Walk, leap, and pick up one token into a four-slot pack. Drop the oldest item to store a fifth. A blank id is rejected. Next: `scenes/grove.tscn`."
     },
     {
