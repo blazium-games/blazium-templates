@@ -247,7 +247,9 @@ jobs:
           REGION: ${{ secrets.DO_SPACE_REGION }}
         run: |
           set -euo pipefail
+          # Hub and the CLI use this stable URL to find the current version.
           aws s3 cp starters.json "s3://${SPACE}/starters/starters.json" --acl public-read \
+            --cache-control "public, max-age=300, must-revalidate" \
             --content-type application/json --endpoint-url "https://${REGION}.digitaloceanspaces.com" --only-show-errors
 
       - name: Register with Cerebro
