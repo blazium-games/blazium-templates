@@ -3,7 +3,7 @@
     {
       "name": "template_3d_empty",
       "repo": "blazium-games/template_3d_empty",
-      "sha": "c2fc5c8477b038c0e7bbdf12fb96c4743eebc614",
+      "sha": "d31fefdce2efdb25f3b7f98238672c53ca6a677b",
       "description": "A blank 3D root. Add a camera and mark it current before you build on this. Next: `scenes/stage.tscn`."
     },
     {
