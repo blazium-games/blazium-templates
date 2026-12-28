@@ -111,7 +111,7 @@
     {
       "name": "template_2d_survivor",
       "repo": "blazium-games/template_2d_survivor",
-      "sha": "dc5d37967b52ce391d87e32766ecaad70d26b978",
+      "sha": "159fb3a3e8a81e6c395a98e14801f2771ca7acaf",
       "description": "Move inside a spawn region. Primary admits one foe, grants XP, and upgrades at the threshold. Next: `scenes/pick.tscn`."
     },
     {
