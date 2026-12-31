@@ -167,6 +167,12 @@
       "repo": "blazium-games/template_3d_menus",
       "sha": "f97ab3891dc0229edc931fe7b1cf3d8d579eacee",
       "description": "The same menus as lit 3D panels with a current camera. Copy one board scene and its script. Slots and prefs match the 2D starter. Next: `scenes/play_yard.tscn`."
+    },
+    {
+      "name": "template_3d_beacon_run",
+      "repo": "blazium-games/template_3d_beacon_run",
+      "sha": "3ff826ecf887ae569e5b0772197fa1c2825a1e91",
+      "description": "Play Blazium Engine’s 2026 Year in Review. Light eight islands, change a courier’s route in a storm or watch the 72-second tour. Use Blazium 0.9.198 (4.8). Next: `BeaconRun.tscn`."
     }
   ]
 }

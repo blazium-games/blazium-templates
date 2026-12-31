@@ -100,8 +100,8 @@ jobs:
 
           lock = json.loads(Path("catalog/starters.lock.json").read_text(encoding="utf-8"))
           starters = lock.get("starters")
-          if not isinstance(starters, list) or len(starters) != 28:
-              raise SystemExit("catalog/starters.lock.json must list 28 starters")
+          if not isinstance(starters, list) or len(starters) != 29:
+              raise SystemExit("catalog/starters.lock.json must list 29 starters")
           names = []
           for entry in starters:
               for key in ("name", "repo", "sha", "description"):
@@ -116,7 +116,7 @@ jobs:
               if len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
                   raise SystemExit(f"bad sha for {name}")
               names.append(name)
-          if len(set(names)) != 28:
+          if len(set(names)) != len(starters):
               raise SystemExit("duplicate starter name")
 
           version = os.environ["VERSION"]
@@ -297,7 +297,7 @@ jobs:
           set -euo pipefail
           TAG="v${VER}"
           mapfile -t FILES < <(find dist -type f -name '*.zip' | sort)
-          test "${#FILES[@]}" -eq 28
+          test "${#FILES[@]}" -eq "$(jq '.starters | length' starters.json)"
           NOTES="Blazium starters ${VER}
 
           Catalog: https://cdn.blazium.app/starters/starters.json
